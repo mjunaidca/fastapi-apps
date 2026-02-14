@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    run: todo-app
+  name: todo-app
+spec:
+  containers:
+  - env:
+    - name: PYTHONUNBUFFERED
+      value: "1"
+    - name: PROGRESS_API_URL
+      value: http://progress-app:8000
+      image: code-todo-app:latest
+    name: todo-app
+    ports:
+    - containerPort: 8000
+    resources: {}
+  dnsPolicy: ClusterFirst
+  restartPolicy: Always
+status: {}

@@ -1,0 +1,23 @@
+services:
+  progress-app:
+    build:
+      context: ./progress-app
+      target: production
+    ports:
+      - "8001:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+
+  todo-app:
+    build:
+      context: ./todo-app
+      target: production
+    ports:
+      - "8002:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - PROGRESS_API_URL=http://progress-app:8000
+    depends_on:
+      - progress-app
+    restart: unless-stopped
