@@ -8,6 +8,7 @@ spec:
   containers:
   - name: progress-app
     image: code-progress-app:latest
+    imagePullPolicy: Never
     env:
     - name: PYTHONUNBUFFERED
       value: "1"

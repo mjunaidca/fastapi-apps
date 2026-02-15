@@ -11,7 +11,8 @@ spec:
       value: "1"
     - name: PROGRESS_API_URL
       value: http://progress-app:8000
-      image: code-todo-app:latest
+    image: code-todo-app:latest
+    imagePullPolicy: Never
     name: todo-app
     ports:
     - containerPort: 8000
