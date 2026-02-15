@@ -10,7 +10,7 @@ spec:
     - name: PYTHONUNBUFFERED
       value: "1"
     - name: PROGRESS_API_URL
-      value: http://progress-app:8000
+      value: http://progress-service:80
     image: code-todo-app:latest
     imagePullPolicy: Never
     name: todo-app

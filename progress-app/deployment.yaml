@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: progress-app
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: progress-app
+  template:
+    metadata:
+      labels:
+        app: progress-app
+    spec:
+      containers:
+      - name: progress-app
+        image: code-progress-app:latest
+        imagePullPolicy: Never
+        env:
+        - name: PYTHONUNBUFFERED
+          value: "1"
+        ports:
+        - containerPort: 8000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: progress-service
+spec:
+  type: ClusterIP
+  selector:
+    app: progress-app
+  ports:
+  - port: 80
+    targetPort: 8000
