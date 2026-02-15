@@ -12,8 +12,10 @@ PROGRESS_API_URL = os.getenv("PROGRESS_API_URL", "http://localhost:8001")
 
 def _record_progress(action: str, count: int = 1) -> None:
     try:
-        httpx.post(f"{PROGRESS_API_URL}/progress", json={"action": action, "count": count})
+        res = httpx.post(f"{PROGRESS_API_URL}/progress", json={"action": action, "count": count})
+        print(f"Recorded progress: {action} (status: {res.status_code})")
     except httpx.HTTPError:
+        print(f"Failed to record progress: {action} (progress app may be down)")
         pass  # fire-and-forget; don't break todo ops if progress app is down
 
 

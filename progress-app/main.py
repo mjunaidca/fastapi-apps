@@ -25,6 +25,7 @@ _counter: int = 0
 
 @app.post("/progress")
 def record_progress(body: CreateProgressEntry) -> ProgressEntry:
+    print(f"Received progress: {body.action} (count: {body.count})")
     global _counter
     _counter += 1
     entry = ProgressEntry(
